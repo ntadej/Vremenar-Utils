@@ -24,6 +24,7 @@ dependencies = [
   "httpx2 ==2.18.*",
   "lxml",
   "parsel",
+  "python-dateutil",
   "pyyaml",
   "redis[hiredis] == 8.2.*",
   "rich == 15.0.*",
@@ -161,6 +162,7 @@ python-version = "3.13"
 
 [tool.ty.rules]
 all = "error"
+truthiness-test-of-none-union = "ignore"
 incompatible-method-override = "ignore"
 missing-override-decorator = "ignore"
 unused-type-ignore-comment = "ignore"

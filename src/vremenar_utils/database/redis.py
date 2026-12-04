@@ -67,6 +67,7 @@ class BatchedRedis(ABC):
         self,
         pipeline: RedisPipeline[str],
         item: Any,  # ruff: ignore[any-type]
+        /,
     ) -> None:
         """Process items in queue."""
 

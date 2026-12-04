@@ -353,7 +353,7 @@ class MOSMIXParserFast(Parser):
         timestamps: list[str],
         accepted_timestamps: list[str],
         source: str | None = "",
-    ) -> Iterable[DWDRecord]:
+    ) -> list[DWDRecord]:
         station_elem_name = station_elem.find("./kml:name", namespaces=NS)
         wmo_station_id = station_elem_name.text if station_elem_name is not None else ""
         if not wmo_station_id or (station_ids and wmo_station_id not in station_ids):
