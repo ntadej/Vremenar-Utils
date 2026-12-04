@@ -2,37 +2,39 @@ name: Continuous Integration
 on: [push]
 
 jobs:
+  pre-commit:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run prek
+        uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
+
   test:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-24.04, macos-14]
+        os: [ubuntu-26.04, macos-26]
         python-version: ["3.13", "3.14"]
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Start Redis
-        uses: shogo82148/actions-setup-redis@v1
+      - name: Start Valkey
+        uses: shogo82148/actions-setup-redis@150906fab87a5a47389690ecfe185c93119ae5dc # v1.63.0
         with:
-          redis-port: 6379
-          redis-version: "6.x"
+          distribution: "valkey"
           auto-start: true
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v10.2.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: "0.12.x"
+          python-version: ${{ matrix.python-version }}
           enable-cache: true
           cache-dependency-glob: "uv.lock"
-
-      - name: Set up Python ${{ matrix.python-version }}
-        run: uv python install ${{ matrix.python-version }}
-
-      - name: Set up dependencies
-        run: uv sync -p ${{ matrix.python-version }}
 
       - name: Download DWD MOSMIX
         run: |
@@ -43,46 +45,44 @@ jobs:
           FIREBASE_CREDENTIALS: ${{ secrets.FIREBASE_CREDENTIALS }}
         run: |
           echo $FIREBASE_CREDENTIALS | base64 --decode > firebase.json
-          GOOGLE_APPLICATION_CREDENTIALS=firebase.json uv run -p ${{ matrix.python-version }} pytest
+          GOOGLE_APPLICATION_CREDENTIALS=firebase.json uv run --frozen pytest
 
       - name: Report coverage with Codecov
-        if: matrix.python-version == 3.14 && matrix.os == 'ubuntu-24.04'
-        uses: codecov/codecov-action@v7
+        if: matrix.python-version == '3.14' && matrix.os == 'ubuntu-26.04'
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           files: ./coverage.xml
           flags: unittests
 
       - name: Upload test results to Codecov
-        if: ${{ !cancelled() && matrix.python-version == 3.14 && matrix.os == 'ubuntu-24.04' }}
-        uses: codecov/codecov-action@v7
+        if: ${{ !cancelled() && matrix.python-version == '3.14' && matrix.os == 'ubuntu-26.04' }}
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           report_type: test_results
 
       - name: SonarQube Scan
-        if: matrix.python-version == 3.14 && matrix.os == 'ubuntu-24.04'
-        uses: SonarSource/sonarqube-scan-action@v8
+        if: matrix.python-version == '3.14' && matrix.os == 'ubuntu-26.04'
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
   docker:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: test
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Login to GitHub Container Registry
         if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/deploy' || startsWith(github.ref, 'refs/tags/v') }}
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -90,7 +90,7 @@ jobs:
 
       - name: Docker metadata
         id: meta
-        uses: docker/metadata-action@v6
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ghcr.io/ntadej/vremenar-utils
           tags: |
@@ -100,7 +100,7 @@ jobs:
             type=raw,value=staging,enable=${{ github.ref == 'refs/heads/deploy' }}
 
       - name: Build and push
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           platforms: linux/amd64,linux/arm64
           push: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/deploy' || startsWith(github.ref, 'refs/tags/v') }}
