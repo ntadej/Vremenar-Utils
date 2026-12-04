@@ -2,8 +2,6 @@
 
 # Based on brightsky
 # Copyright (c) 2020 Jakob de Maeyer
-from __future__ import annotations
-
 import re
 from csv import DictReader, reader
 from datetime import UTC, datetime, timedelta

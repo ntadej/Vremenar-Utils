@@ -1,7 +1,5 @@
 """DWD current weather utils."""
 
-from __future__ import annotations
-
 from csv import reader
 from io import BytesIO, TextIOWrapper
 from pathlib import Path

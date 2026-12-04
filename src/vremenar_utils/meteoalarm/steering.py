@@ -1,7 +1,5 @@
 """MeteoAlarm steering code."""
 
-from __future__ import annotations
-
 from typing import TYPE_CHECKING
 
 from vremenar_utils.cli.logging import Logger, progress_bar

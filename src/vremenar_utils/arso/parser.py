@@ -1,7 +1,5 @@
 """ARSO 48-hour measurements parsing."""
 
-from __future__ import annotations
-
 import operator
 from datetime import datetime
 from typing import TYPE_CHECKING

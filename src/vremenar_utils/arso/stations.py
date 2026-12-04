@@ -1,7 +1,5 @@
 """ARSO stations utilities."""
 
-from __future__ import annotations
-
 from csv import reader
 from io import BytesIO, TextIOWrapper
 from json import load

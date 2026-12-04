@@ -3,12 +3,15 @@
 from asyncio import sleep
 from json import dump, load
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from httpx2 import AsyncClient
 
 from vremenar_utils import __version__
-from vremenar_utils.cli.logging import Logger
 from vremenar_utils.dwd.stations import load_stations_from_csv
+
+if TYPE_CHECKING:
+    from vremenar_utils.cli.logging import Logger
 
 OSM_CACHE_DIR: Path = Path.cwd() / ".cache/osm"
 OSM_URL = "https://nominatim.openstreetmap.org"

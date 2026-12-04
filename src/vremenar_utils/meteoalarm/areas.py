@@ -1,7 +1,5 @@
 """MeteoAlarm areas utils."""
 
-from __future__ import annotations
-
 import operator
 from io import BytesIO, TextIOWrapper
 from json import dump, load

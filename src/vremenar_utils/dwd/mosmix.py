@@ -1,7 +1,5 @@
 """DWD MOSMIX utils."""
 
-from __future__ import annotations
-
 from typing import IO
 
 from httpx2 import AsyncClient

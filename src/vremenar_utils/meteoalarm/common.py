@@ -1,7 +1,5 @@
 """MeteoAlarm common utils."""
 
-from __future__ import annotations
-
 from enum import StrEnum
 from json import dumps
 from typing import TYPE_CHECKING

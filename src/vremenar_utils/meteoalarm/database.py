@@ -1,7 +1,5 @@
 """MeteoAlarm database utilities."""
 
-from __future__ import annotations
-
 from typing import TYPE_CHECKING, cast
 
 from vremenar_utils.cli.common import CountryID, LanguageID

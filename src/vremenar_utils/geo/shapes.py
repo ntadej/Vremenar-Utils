@@ -2,9 +2,12 @@
 
 from io import BytesIO, TextIOWrapper
 from pkgutil import get_data
+from typing import TYPE_CHECKING
 
 from geopandas import GeoDataFrame, GeoSeries, read_file
-from shapely.geometry import Point
+
+if TYPE_CHECKING:
+    from shapely.geometry import Point
 
 
 def get_shape(shape_id: str) -> None:  # pragma: no cover

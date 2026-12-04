@@ -1,7 +1,5 @@
 """DWD stations utils."""
 
-from __future__ import annotations
-
 from csv import reader, writer
 from io import BytesIO, TextIOWrapper
 from operator import itemgetter

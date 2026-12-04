@@ -1,7 +1,5 @@
 """MeteoAlarm notifications."""
 
-from __future__ import annotations
-
 from datetime import UTC, datetime
 
 from babel.dates import format_datetime
