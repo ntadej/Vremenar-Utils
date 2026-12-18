@@ -13,7 +13,7 @@ firebase_app = initialize_app()
 firebase_app.credential.get_credential()
 
 
-def make_message(  # ruff: ignore[too-many-arguments]
+def make_message(  # ruff: ignore[too-many-parameters]
     title: str,
     subtitle: str,
     body: str,

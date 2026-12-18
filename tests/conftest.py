@@ -11,6 +11,8 @@ def env() -> dict[str, str]:
     values: dict[str, str] = {
         "VREMENAR_UTILS_CONFIG": "run/test.yml",
         "VREMENAR_DATABASE": "test",
+        # macOS system proxy lookup is not fork-safe and segfaults in forked tests
+        "NO_PROXY": "*",
     }
     for key, value in values.items():
         environ[key] = value

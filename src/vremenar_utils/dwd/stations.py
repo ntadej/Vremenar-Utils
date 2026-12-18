@@ -133,7 +133,7 @@ async def process_mosmix_stations(
 
     temporary_file = None
     if not local_source:
-        temporary_file = NamedTemporaryFile(suffix=".kmz", prefix="DWD_MOSMIX_")  # ruff: ignore[open-file-with-context-handler]
+        temporary_file = NamedTemporaryFile(suffix=".kmz", prefix="DWD_MOSMIX_")  # ruff: ignore[open-file-without-context-manager]
         await download(logger, temporary_file)
 
     meta_keys = ["name", "type", "admin", "status"]

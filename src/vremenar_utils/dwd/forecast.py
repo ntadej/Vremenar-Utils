@@ -36,7 +36,7 @@ async def process_mosmix(
 
     temporary_file = None
     if not local_source:
-        temporary_file = NamedTemporaryFile(suffix=".kmz", prefix="DWD_MOSMIX_")  # ruff: ignore[open-file-with-context-handler]
+        temporary_file = NamedTemporaryFile(suffix=".kmz", prefix="DWD_MOSMIX_")  # ruff: ignore[open-file-without-context-manager]
         await download(logger, temporary_file)
 
     file_path = Path(

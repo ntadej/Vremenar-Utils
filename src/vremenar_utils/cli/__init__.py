@@ -66,7 +66,7 @@ def main(
             help="Run with debug printouts.",
         ),
     ] = False,
-    version: Annotated[  # ruff: ignore[unused-function-argument]
+    version: Annotated[  # ruff: ignore[unused-function-parameter]
         bool,
         typer.Option(
             "--version",
