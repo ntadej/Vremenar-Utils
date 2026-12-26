@@ -29,7 +29,7 @@ dependencies = [
   "redis[hiredis] == 8.2.*",
   "rich == 15.0.*",
   "Shapely",
-  "typer == 0.29.*",
+  "typer ==0.30.*",
   "wheel",
   "xmltodict",
 ]
