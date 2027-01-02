@@ -436,10 +436,9 @@ class MOSMIXParserFast(Parser):
         records: Iterable[DWDRecord],
     ) -> Iterable[DWDRecord]:
         for r in records:  # pragma: no branch
-            if r.get("condition") and r["condition"] is not None:  # pragma: no branch
-                r["condition"] = synop_past_weather_code_to_condition(
-                    int(r["condition"]),
-                )
+            condition = r.get("condition")
+            if condition is not None:
+                r["condition"] = synop_past_weather_code_to_condition(int(condition))
 
             if r.get("precipitation"):
                 if not isinstance(r["precipitation"], int | float):  # pragma: no cover
